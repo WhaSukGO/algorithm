@@ -1,0 +1,45 @@
+# M-009 sandbox — DPV-SLAM++ on KITTI Odometry seq 00/05/07/09 (GPU-enabled).
+#
+# REUSE, do NOT rebuild (spec hard-constraint #2 + CLAUDE.md "env is baseline").
+# This is a verbatim re-point of M-007's compose at the ALREADY-BUILT image
+# `blueberry-m007-dpvslam:latest` (23.2 GB, validated GREEN in M-007 iter 22).
+# The `build:` block from M-007 is intentionally REMOVED — M-009 never builds.
+#
+# Service name MUST stay "vision-robotics": the mission oracle (code_plan Step 5)
+# runs `docker compose run --rm vision-robotics sh -c 'python src/eval_kitti.py ...'`.
+# Renaming the service breaks the oracle invocation.
+#
+# Counter-design to M-006 (inherited from M-007): DPV-SLAM++ is single-process,
+# so there is deliberately NO `ipc: host` / shm machinery (that was M-006's
+# CUDA-IPC remedy for a spawn-based architecture; the WSL2 CUDA-IPC wall does
+# not apply here — DPVO's only child is the CPU image reader).
+services:
+  vision-robotics:
+    # No `build:` — M-009 reuses M-007's image as solved infrastructure.
+    image: blueberry-m007-dpvslam:latest
+    working_dir: /workspace
+    volumes:
+      # The M-009 sandbox is the only writable surface (greenfield rule v3-A).
+      # runs/MEASURED-001/<seq>/{trajectory.tum,tracking.log} land here.
+      - .:/workspace
+      # M-007's on-disk KITTI tree, mounted READ-ONLY (spec hard-constraint #2):
+      # seq 00 (4541 frames) + seq 09 (1591 frames) + GT poses 00/05/07/09.txt
+      # are reused, never mutated. Mounting it at /workspace/runs/data keeps the
+      # copied M-007 run wrapper's data paths identical (zero path edits).
+      # NOTE (carry-forward): because this is :ro, seq 05/07 IMAGES must be
+      # downloaded into ../M-007/runs/data from the HOST side (Step 3), not from
+      # inside this container — the container reads the populated tree read-only.
+      - ../M-007/runs/data:/workspace/runs/data:ro
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Runtime arch pin (the image already baked the build-time pin).
+      - TORCH_CUDA_ARCH_LIST=8.6
+    # Runtime GPU reservation (the actual DPV-SLAM++ run uses this).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

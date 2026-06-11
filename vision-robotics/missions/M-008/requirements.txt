@@ -1,0 +1,4 @@
+# M-008 eval-only dependencies — host venv, NO Docker (spec hard constraint).
+# Pure-Python trajectory eval + a self-contained Leaflet HTML overlay.
+evo>=1.28.0
+numpy>=1.21

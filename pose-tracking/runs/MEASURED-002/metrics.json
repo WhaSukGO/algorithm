@@ -1,0 +1,54 @@
+{
+  "AMOTA": 0.4027750112338069,
+  "AMOTP": 0.9969717679472309,
+  "RECALL": 0.504520811817781,
+  "MOTAR": 0.8132467512276716,
+  "MOTA": 0.4039967735711045,
+  "MOTP": 0.45541979012873807,
+  "IDS": 70,
+  "FRAG": 44,
+  "TP": 2179,
+  "FP": 429,
+  "FN": 1420,
+  "MT": 69,
+  "ML": 66,
+  "per_class": {
+    "bicycle": {
+      "AMOTA": 0.025,
+      "AMOTP": 1.4886092171169762,
+      "RECALL": 0.0975609756097561
+    },
+    "bus": {
+      "AMOTA": 0.6270833333333334,
+      "AMOTP": 0.9464954203836236,
+      "RECALL": 0.7575757575757576
+    },
+    "car": {
+      "AMOTA": 0.6560384456198867,
+      "AMOTP": 0.7733509388279789,
+      "RECALL": 0.7120658135283364
+    },
+    "motorcycle": {
+      "AMOTA": 0.14073234945748508,
+      "AMOTP": 0.950426623874851,
+      "RECALL": 0.3705357142857143
+    },
+    "pedestrian": {
+      "AMOTA": 0.30756355518404027,
+      "AMOTP": 1.150765019342952,
+      "RECALL": 0.4788602941176471
+    },
+    "trailer": {
+      "AMOTA": null,
+      "AMOTP": null,
+      "RECALL": null
+    },
+    "truck": {
+      "AMOTA": 0.6602323838080959,
+      "AMOTP": 0.672183388137004,
+      "RECALL": 0.6105263157894737
+    }
+  },
+  "eval_set": "mini_val",
+  "_raw_summary_path": "algorithm/pose-tracking/runs/MEASURED-002/_trackingeval_workdir/metrics_summary.json"
+}

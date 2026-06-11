@@ -1,0 +1,78 @@
+{
+  "mission": "M-005",
+  "data_root": "data/m005",
+  "implementation_ready": true,
+  "fixtures": [
+    {
+      "name": "f1_nov06_to_dec01",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.11140447513902975,
+      "forward_ms": 792.838,
+      "backward_ms": 702.09,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 32.4195249443568,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.11426264827302392,
+      "oracle_runtime_ms": 873.949
+    },
+    {
+      "name": "f2_dec01_to_dec07",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.08977900989480368,
+      "forward_ms": 885.119,
+      "backward_ms": 142.722,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 26.36094781314801,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.09294823705066889,
+      "oracle_runtime_ms": 930.613
+    },
+    {
+      "name": "f3_nov06_to_dec07",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.08718611850150121,
+      "forward_ms": 818.755,
+      "backward_ms": 145.082,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 30.48901660049738,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.08945046782623074,
+      "oracle_runtime_ms": 977.113
+    }
+  ],
+  "summary": {
+    "our_rmse_max": 0.11140447513902975,
+    "oracle_rmse_max": 0.11426264827302392,
+    "rmse_threshold": 0.1324020455139775,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "pass_overall": true,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  }
+}

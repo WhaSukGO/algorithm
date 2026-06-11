@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+runs/data/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+weights/

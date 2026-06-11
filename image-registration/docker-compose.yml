@@ -1,0 +1,30 @@
+# Blueberry Lab · image-registration service (CPU-only).
+#
+# Registration on 256² images is CPU-tractable; no GPU passthrough by default.
+# The pillar's whole repo is bind-mounted so missions can read shared data
+# and write into their per-mission sandbox under missions/M-NNN/.
+
+services:
+  image-registration:
+    image: blueberry/image-registration:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blueberry-image-registration
+    stdin_open: true
+    tty: true
+    # Default working dir = the pillar dir, so Makefile-relative paths
+    # (`tests/...`, `data/...`, `missions/<id>/runs/...`) resolve as
+    # written.  Override with `-w /workspace` if you need repo-root.
+    # (Pinned 2026-05-29 after M-002 had to use the -w override on every
+    # docker compose run.)
+    working_dir: /workspace/algorithm/image-registration
+    volumes:
+      # Mount the WHOLE repo (lab/ + algorithm/ + ...) so missions can read
+      # the spec and write into their sandbox.
+      - ../..:/workspace
+    environment:
+      - PYTHONPATH=/workspace
+      # Reproducibility: pin RNG seeds at the env level.  Missions can read
+      # BLUEBERRY_SEED in their fixtures/tests for byte-stable runs.
+      - BLUEBERRY_SEED=42

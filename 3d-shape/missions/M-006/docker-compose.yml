@@ -1,0 +1,42 @@
+# M-006 sandbox — MonoGS on Replica office_0 (GPU-enabled).
+#
+# Service name MUST stay "3d-shape": the mission oracle (code_plan Step 5) runs
+#   docker compose run --rm 3d-shape sh -c 'python tests/eval_novel_views.py ...'
+#
+# NOTE (CLAUDE.md Trap #4): MonoGS ships NO upstream Dockerfile (conda env only),
+# so we build from a locally-authored ./Dockerfile (added in Step 1). It must be
+# based on a CUDA *devel* image because the diff-gaussian-rasterization kernel is
+# compiled with nvcc at build/install time.
+services:
+  3d-shape:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blueberry-m006-monogs:latest
+    working_dir: /workspace
+    volumes:
+      # Sandbox is the only writable surface (greenfield rule v3-A).
+      - .:/workspace
+    # CLAUDE.md Trap #13: slam.py spawns the backend as an mp.Process ("spawn"
+    # start method) and shares CUDA tensors (gaussians) parent->child via CUDA
+    # IPC. The container's default-private IPC namespace + a fixed shm_size is
+    # the wrong shape for CUDA IPC handle sharing -> the spawned child dies with
+    # `CUDA error: invalid resource handle` at storage._new_shared_cuda. Using
+    # the host IPC namespace gives the parent/child a shared /dev/shm so the CUDA
+    # IPC handles resolve. `ipc: host` replaces shm_size (the two keys conflict
+    # on some compose versions, and host IPC supersedes a fixed shm allocation).
+    ipc: host
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # RTX 3080 Laptop = compute capability sm_86. Pinning the arch list lets the
+      # rasterizer kernel cross-compile for sm_86 even with no GPU visible at build
+      # time, which sidesteps Trap #1 (build-time GPU visibility).
+      - TORCH_CUDA_ARCH_LIST=8.6
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

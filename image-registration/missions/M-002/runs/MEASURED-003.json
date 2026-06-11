@@ -1,0 +1,118 @@
+{
+  "mission": "M-002",
+  "data_root": "data",
+  "implementation_ready": true,
+  "fixtures": [
+    {
+      "name": "synth_translate",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.018912043013677694,
+      "forward_ms": 100.024,
+      "backward_ms": 718.373,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 6.021300806859764,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.0745255874615568,
+      "oracle_runtime_ms": 210.732
+    },
+    {
+      "name": "synth_rotate15",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.06527188731712737,
+      "forward_ms": 124.182,
+      "backward_ms": 33.608,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 1.4159535499279432,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.30400693708006493,
+      "oracle_runtime_ms": 1602.84
+    },
+    {
+      "name": "synth_affine",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.03966304240041728,
+      "forward_ms": 66.11,
+      "backward_ms": 24.889,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 4.778991563202615,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.17767947966157388,
+      "oracle_runtime_ms": 1718.754
+    },
+    {
+      "name": "bspline_random_2d",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.018305791760576177,
+      "forward_ms": 635.825,
+      "backward_ms": 139.926,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 14.563835524881847,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.023759268633531266,
+      "oracle_runtime_ms": 584.626
+    },
+    {
+      "name": "brain_mri_real",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.11930223049439698,
+      "forward_ms": 359.3,
+      "backward_ms": 136.684,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ncc",
+      "params_l2": 0.1615838453275526,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.10695904123241351,
+      "oracle_runtime_ms": 1686.536
+    }
+  ],
+  "summary": {
+    "our_rmse_max": 0.11930223049439698,
+    "oracle_rmse_max": 0.30400693708006493,
+    "rmse_threshold": 0.33450763078807144,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "pass_overall": true,
+    "tolerance_absolute": 0.0001,
+    "tolerance_relative": 0.1
+  }
+}

@@ -1,0 +1,52 @@
+# Blueberry Lab · pose-tracking measurement service.
+#
+# Two named volumes keep the heavy stuff OUT of the cross-FS path:
+#   - pose-tracking-data    : nuScenes-mini blobs (~4 GB)
+#   - pose-tracking-weights : CenterPoint pretrained ckpt (~200 MB)
+#
+# The repo itself is bind-mounted read-write (light files only) so edits on
+# the Windows side land in the container immediately.
+
+services:
+  pose-tracking:
+    image: blueberry/pose-tracking:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Pin a container name so multiple `compose run` calls share state.
+    container_name: blueberry-pose-tracking
+    # Allow `make shell` to attach interactively.
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    # Mount the WHOLE repo so cross-pillar imports (lineage, etc.) still resolve.
+    # Path is resolved relative to this compose file (algorithm/pose-tracking/),
+    # so ../.. takes us to D:\blueberry .
+    volumes:
+      - ../..:/workspace
+      # Bind mount: user-downloaded v1.0-mini.tgz lands here on the Windows
+      # side and appears at /data inside the container immediately.  Cross-FS
+      # cost is bounded — ~80 lidar samples * ~1 MB each is trivial.
+      - ./data:/data
+      # Weights stay in a named volume — small (~200 MB) and we may want to
+      # share across other pillars later without re-downloading.
+      - pose-tracking-weights:/weights
+    environment:
+      - NUSCENES_DATAROOT=/data/v1.0-mini
+      - CENTERPOINT_WEIGHTS=/weights/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth
+      # User can `export NUSCENES_TOKEN=...` on the host; it'll pass through.
+      - NUSCENES_TOKEN
+    # GPU passthrough.  Docker Desktop on Windows wires this through WSL2 + nvidia runtime.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  pose-tracking-data:
+    name: blueberry-pose-tracking-data
+  pose-tracking-weights:
+    name: blueberry-pose-tracking-weights

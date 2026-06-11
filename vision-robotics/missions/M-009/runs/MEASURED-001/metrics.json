@@ -1,0 +1,71 @@
+{
+  "sequences": [
+    {
+      "ate_rmse_m": 9.6735,
+      "est_start_end_gap_m": 100.3029,
+      "gt_start_end_gap_m": 97.1875,
+      "lc_signal_source": "counter:long_term_lc.lc_count",
+      "loop_closed": true,
+      "loop_closure_enabled": true,
+      "loop_closures_fired": 11,
+      "num_frames": 2271,
+      "rpe_translation_m_per_m": 0.1507,
+      "scale_drift": 10.0221,
+      "scale_factor": 11.0221,
+      "sequence": "00"
+    },
+    {
+      "ate_rmse_m": 5.8107,
+      "est_start_end_gap_m": 377.6368,
+      "gt_start_end_gap_m": 370.4513,
+      "lc_signal_source": "counter:long_term_lc.lc_count",
+      "loop_closed": false,
+      "loop_closure_enabled": true,
+      "loop_closures_fired": 5,
+      "num_frames": 1381,
+      "rpe_translation_m_per_m": 0.1062,
+      "scale_drift": 10.8227,
+      "scale_factor": 11.8227,
+      "sequence": "05"
+    },
+    {
+      "ate_rmse_m": 1.6864,
+      "est_start_end_gap_m": 8.9547,
+      "gt_start_end_gap_m": 9.5125,
+      "lc_signal_source": "counter:long_term_lc.lc_count",
+      "loop_closed": true,
+      "loop_closure_enabled": true,
+      "loop_closures_fired": 1,
+      "num_frames": 551,
+      "rpe_translation_m_per_m": 0.0758,
+      "scale_drift": 9.7159,
+      "scale_factor": 10.7159,
+      "sequence": "07"
+    },
+    {
+      "ate_rmse_m": 72.5376,
+      "est_start_end_gap_m": 243.7618,
+      "gt_start_end_gap_m": 9.2697,
+      "lc_signal_source": "counter:long_term_lc.lc_count",
+      "loop_closed": false,
+      "loop_closure_enabled": true,
+      "loop_closures_fired": 0,
+      "num_frames": 796,
+      "rpe_translation_m_per_m": 0.6003,
+      "scale_drift": 4.6646,
+      "scale_factor": 5.6646,
+      "sequence": "09"
+    }
+  ],
+  "summary": {
+    "all_seqs_pass": true,
+    "ate_rmse_avg_m": 22.4271,
+    "ate_rmse_seq00_m": 9.6735,
+    "ate_rmse_seq09_m": 72.5376,
+    "pass_overall": true,
+    "seq09_ate_improvement_vs_m007": -0.0176,
+    "seq09_loop_closures_fired": 0,
+    "target_op": "le",
+    "target_value": 27.0
+  }
+}

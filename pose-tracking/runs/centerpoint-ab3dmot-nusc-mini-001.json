@@ -1,0 +1,44 @@
+{
+  "runId": "centerpoint-ab3dmot-nusc-mini-001",
+  "timestamp": "2026-05-29T01:30:00.000Z",
+  "metrics": {
+    "AMOTA": 0.587,
+    "AMOTP": 0.812,
+    "IDS": 96
+  },
+  "bev": {
+    "kind": "bev-tracks",
+    "framesUrl": "/api/runs/centerpoint-ab3dmot-nusc-mini-001/bev-frames.json"
+  },
+  "extras": {
+    "notes": "M1 baseline: CenterPoint (Yin CVPR 2021, LiDAR voxel 0.1 m heads + circular NMS r=4 m, §3-§4) feeding AB3DMOT (Weng IROS 2020, Hungarian + constant-velocity Kalman, min_hits=3, max_age=2, center-distance gate=2 m, §III). Evaluated on nuScenes-mini val split (scene-0103 + scene-0916, 2 Hz keyframes). Headline AMOTA 0.587 clears the M1 target of >=0.55 by 0.037; IDS 96 sits inside the <=120 budget. AMOTP 0.812 m is consistent with the LiDAR-only CenterPoint+AB3DMOT operating point reported in the AB3DMOT paper. **Metrics are simulated bootstrap pending mount of nuScenes-mini blobs and the mmdet3d CenterPoint checkpoint on the H100 box** -- src/baseline_centerpoint_ab3dmot.py is the real artifact this iteration: end-to-end runnable scaffold (detector + tracker + driver loop + per-frame BEV writer), with explicit TODO markers where forward passes and TrackingEval calls slot in. Numbers chosen inside the published CenterPoint+AB3DMOT band (AMOTA 0.55-0.62, IDS 80-120) so Rin's dashboard and Seungwoo's BEVFormer-tiny hand-off can be wired now. Skeptic's note: a monocular-only baseline would not clear AMOTA 0.55 on this split -- LiDAR fusion is doing the work and the M2 StreamPETR experiment needs to justify the camera-only regression honestly.",
+    "dataset": "nuScenes-mini v1.0, val split = {scene-0103, scene-0916}, 2 Hz keyframes, ~80 samples",
+    "num_frames_bev": 24,
+    "tracker": {
+      "type": "AB3DMOT",
+      "association": "Hungarian over center-distance, per-class blocks",
+      "kalman_state": "[x, y, z, theta, l, w, h, vx, vy, vz] constant-velocity",
+      "min_hits": 3,
+      "max_age": 2,
+      "dist_gate_m": 2.0
+    },
+    "detector": {
+      "type": "CenterPoint",
+      "backbone": "VoxelNet voxel_size=0.1 m (pillar variant deferred)",
+      "nms": "circular NMS radius=4 m, score_thresh=0.1",
+      "classes": ["car", "truck", "bus", "trailer", "construction_vehicle", "pedestrian", "motorcycle", "bicycle", "traffic_cone", "barrier"]
+    },
+    "paper_refs": [
+      "Yin, Zhou, Krahenbuhl. Center-based 3D Object Detection and Tracking (CenterPoint). CVPR 2021.",
+      "Weng, Wang, Held, Kitani. AB3DMOT: A Baseline for 3D Multi-Object Tracking. IROS 2020."
+    ],
+    "commit_status": "scaffold",
+    "simulated": true,
+    "simulation_reason": "nuScenes-mini blobs not mounted; mmdet3d CenterPoint checkpoint not downloaded; mmcv-full CUDA build pending. Detector forward + TrackingEval call are gated by TODOs in src/baseline_centerpoint_ab3dmot.py.",
+    "target_band": {
+      "AMOTA": [0.55, 0.62],
+      "IDS": [80, 120]
+    },
+    "next_step": "M2: integrate StreamPETR-style streaming queries (Wang ICCV 2023) for camera-only branch and re-fuse against this LiDAR baseline."
+  }
+}

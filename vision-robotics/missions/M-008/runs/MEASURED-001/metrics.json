@@ -1,0 +1,35 @@
+{
+  "sequences": [
+    {
+      "ate_rmse_m": 8.2438,
+      "est_start_end_gap_m": 103.4402,
+      "gt_start_end_gap_m": 97.1875,
+      "loop_closed": false,
+      "loop_closure_enabled": true,
+      "num_frames": 2271,
+      "rpe_translation_m_per_m": 0.1403,
+      "scale_drift": 10.044,
+      "scale_factor": 11.044,
+      "sequence": "00"
+    },
+    {
+      "ate_rmse_m": 72.5154,
+      "est_start_end_gap_m": 243.6811,
+      "gt_start_end_gap_m": 9.2697,
+      "loop_closed": false,
+      "loop_closure_enabled": true,
+      "num_frames": 796,
+      "rpe_translation_m_per_m": 0.6002,
+      "scale_drift": 4.6727,
+      "scale_factor": 5.6727,
+      "sequence": "09"
+    }
+  ],
+  "summary": {
+    "all_seqs_pass": true,
+    "ate_rmse_avg_m": 40.3796,
+    "pass_overall": false,
+    "target_op": "le",
+    "target_value": 27.0
+  }
+}

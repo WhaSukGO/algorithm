@@ -1,0 +1,28 @@
+{
+  "method": "diff-irls-essential",
+  "robust_loss": "cauchy",
+  "irls_iters": 10,
+  "robust_c_px": 1.5,
+  "init_seed": 0,
+  "n_pairs": 25,
+  "n_used_seed": 22,
+  "auc": {
+    "auc5": 0.6023451122455974,
+    "auc10": 0.7411725561227988,
+    "auc20": 0.8672498602196063
+  },
+  "differentiable_ok": true,
+  "n_grad_checked": 25,
+  "baseline_ref_auc": {
+    "auc5": 0.5921314459085029,
+    "auc10": 0.7360657229542514,
+    "auc20": 0.8646964436353326
+  },
+  "gain_vs_baseline_ref": {
+    "auc5": 0.010213666337094529,
+    "auc10": 0.00510683316854732,
+    "auc20": 0.00255341658427366
+  },
+  "per_pair_improved_beyond_seed": [1, 5, 6],
+  "note": "Tiny (25-pair) gain check after the iter-15 solver redesign (Hartley normalisation + essential-manifold projection + keep-best on robust Sampson cost). POSITIVE gain +0.0102 AUC@5. 22/25 pairs fall back to the RANSAC seed (keep-best => never regress); 3 pairs genuinely refine beyond it. Gain is thin and concentrated on the easy high-overlap bucket -- the authoritative apples-to-apples number is the full MegaDepth-1500 oracle run (Step 6). Solver self-report; oracle is tests/eval_pose_auc.py."
+}

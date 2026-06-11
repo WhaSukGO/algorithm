@@ -1,0 +1,44 @@
+# M-014 sandbox — differentiable TTO on a FROZEN Depth-Anything-v2 (BET-3 pilot).
+#
+# Service name MUST stay "3d-shape": the mission oracle invocation convention is
+#   docker compose run --rm 3d-shape python tests/eval_depth_tto.py --json
+# (matches M-006's pillar contract). The build context is THIS sandbox
+# (greenfield rule v3-A: the M-014 dir is the only writable surface). Image tag
+# is mission-scoped so a fresh build never clobbers another mission's image.
+#
+# SINGLE-PROCESS GPU ONLY (host rule + [[host_wsl2_no_cuda_ipc]]): everything
+# runs in ONE process — frozen DA-v2 inference + a small per-image optimizer.
+# Nothing spawns CUDA-sharing children, so NO `ipc: host` machinery is needed
+# (M-006's spawn remedy does NOT apply here; that is the whole point of picking
+# a single-process algorithm after M-006 died on WSL2 CUDA-IPC).
+#
+# Build-time GPU is NOT used: `build.gpus` is HARD-REJECTED by this host's
+# compose (M-007 Trap #5). The GPU reservation lives ONLY under runtime
+# `deploy.resources`. The arch pin (sm_86) is baked into blueberry-base.
+services:
+  3d-shape:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: blueberry-m014-depth:latest
+    working_dir: /workspace
+    volumes:
+      # The M-014 sandbox is the only writable surface (greenfield rule v3-A).
+      # runs/MEASURED-NNN/metrics.json lands here.
+      - .:/workspace
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Runtime arch pin (base image already baked the build-time pin).
+      - TORCH_CUDA_ARCH_LIST=8.6
+      # cp949 crash guard (M-009): force UTF-8 for all child python I/O.
+      - PYTHONUTF8=1
+      - PYTHONIOENCODING=utf-8
+    # Runtime GPU reservation — the only place GPU is requested.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

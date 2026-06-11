@@ -1,0 +1,107 @@
+{
+  "run_id": "MEASURED-001",
+  "mission": "M-013",
+  "timestamp": "2026-06-01T21:17:00Z",
+  "iteration": 10,
+  "supersedes": null,
+  "container_invocation": "docker run --rm -v D:/blueberry/algorithm/vision-robotics/missions/M-013:/workspace -w /workspace -e PYTHONUTF8=1 blueberry-m011-pose:latest python tests/eval_pose_auc.py --baseline magsac --out runs/MEASURED-001/metrics.json (OS-detached, parked turn-free)",
+  "oracle": "eval_pose_auc.py",
+  "oracle_exit_code": 0,
+  "oracle_tool": "tests/eval_pose_auc.py (verification_command) --baseline magsac -- reads the cached FROZEN SuperPoint+LightGlue correspondences under runs/matches (1500 pairs, BYTE-IDENTICAL to M-011), runs the EXTERNAL MAGSAC++ baseline cv2.findEssentialMat(USAC_MAGSAC,thr=0.5px,conf=0.99999,seed=0)+recoverPose AND the byte-identical lab diff-IRLS (Cauchy,10 iters,RANSAC-seeded keep-best) over the IDENTICAL caches, scores BOTH by the SAME metrics/pose_auc (angular R+t error, E 180-fold, AUC@5/10/20). differentiable_ok = autograd finite end-to-end pixel->pose on every pair. CPU float64, no oracle RNG (v3-C byte-stable). ONLY science change vs M-011: baseline solver RANSAC -> USAC_MAGSAC.",
+  "raw_oracle_stdout": "MEASURED-001/metrics.json",
+  "goal": {
+    "metric": "pose_auc5_gain_vs_magsac_baseline",
+    "fixture": "FROZEN SuperPoint+LightGlue correspondences on MegaDepth-1500 (M-011 EXACT matcher+seed); external baseline = MAGSAC++ (cv2.USAC_MAGSAC)+recoverPose; lab method = byte-identical differentiable robust IRLS on the SAME correspondences. Measured = OUR pose AUC@5 minus MAGSAC++ AUC@5, same pairs/split.",
+    "baseline_artifact": null,
+    "baseline_value": null,
+    "target_op": "ge",
+    "target_value": 0.01,
+    "secondary_metrics": [
+      "pose_auc5_ours",
+      "pose_auc5_magsac_baseline",
+      "pose_auc10_gain_vs_magsac_baseline",
+      "pose_auc20_gain_vs_magsac_baseline",
+      "per_pair_delta_median",
+      "differentiable_ok"
+    ],
+    "tolerance_band": {
+      "absolute": 0.0001,
+      "relative": 0.0
+    }
+  },
+  "blocking_failure": null,
+  "implementation_ready": true,
+  "apples_to_apples": {
+    "n_pairs": 1500,
+    "is_full_split": true,
+    "matcher": {
+      "device": "cuda",
+      "max_keypoints": 2048,
+      "features": "superpoint",
+      "all_images_resolved": true
+    },
+    "seed": 0,
+    "note": "baseline (MAGSAC++) and ours (byte-identical diff-IRLS) consume the IDENTICAL frozen-matcher caches (runs/matches, byte-identical to M-011), same pair list/order; recall over the complete fixed 1500-pair set (failed pose = 180 deg). No re-matching, no per-method tuning, no cherry-picking. ONLY the baseline solver family differs from M-011 (RANSAC -> MAGSAC++)."
+  },
+  "fixtures": [
+    {
+      "name": "megadepth1500",
+      "split": "megadepth1500",
+      "n_pairs": 1500,
+      "baseline_method": "cv2-magsac-recoverpose",
+      "baseline_auc5": 0.5724051952933407,
+      "baseline_auc10": 0.7194032621238943,
+      "baseline_auc20": 0.8275139601621289,
+      "ours_method": "diff-irls-essential",
+      "ours_robust_loss": "cauchy",
+      "ours_irls_iters": 10,
+      "ours_auc5": 0.45696102674621564,
+      "ours_auc10": 0.630604894382938,
+      "ours_auc20": 0.770087732872808,
+      "gain_auc5": -0.11544416854712503,
+      "gain_auc10": -0.08879836774095629,
+      "gain_auc20": -0.0574262272893209,
+      "differentiable_ok": true,
+      "n_grad_checked": 1500,
+      "n_used_seed": 1231,
+      "per_pair_n_better": 516,
+      "per_pair_n_worse": 984,
+      "per_pair_n_equal": 0,
+      "per_pair_median_deg": -0.4714291192152273,
+      "per_pair_mean_deg": -0.5316722435254648,
+      "per_pair_p10_deg": -6.340588938839107,
+      "per_pair_p90_deg": 1.8023308015672737
+    }
+  ],
+  "primary_metric": {
+    "metric": "pose_auc5_gain_vs_magsac_baseline",
+    "pose_auc5_gain_vs_magsac_baseline": -0.11544416854712503,
+    "target_op": "ge",
+    "target_value": 0.01,
+    "pass": false,
+    "baseline_auc5": 0.5724051952933407,
+    "ours_auc5": 0.45696102674621564,
+    "tolerance_absolute": 0.0001,
+    "tolerance_relative": 0.0
+  },
+  "secondary_metrics": {
+    "pose_auc5_ours": 0.45696102674621564,
+    "pose_auc5_magsac_baseline": 0.5724051952933407,
+    "pose_auc10_gain_vs_magsac_baseline": -0.08879836774095629,
+    "pose_auc20_gain_vs_magsac_baseline": -0.0574262272893209,
+    "per_pair_delta_median": -0.4714291192152273,
+    "differentiable_ok": true
+  },
+  "summary": {
+    "pass_overall": false,
+    "pose_auc5_gain": -0.11544416854712503,
+    "pose_auc10_gain": -0.08879836774095629,
+    "pose_auc20_gain": -0.0574262272893209,
+    "differentiable_ok": true,
+    "is_full_split": true,
+    "target_op": "ge",
+    "target_value": 0.01
+  },
+  "honest_note": "A2 robustness test of F-008. On the FULL MegaDepth-1500 with the IDENTICAL frozen SP+LG correspondences as M-011, swapping ONLY the baseline solver RANSAC -> MAGSAC++ (cv2.USAC_MAGSAC, same thr/conf/seed): MAGSAC++ AUC@5=0.5724 is FAR stronger than the cv2-RANSAC baseline M-011 beat (0.4291). Our byte-identical diff-IRLS scores AUC@5=0.4570 (reproduces M-011 exactly, as required) -> PRIMARY pose_auc5_gain_vs_magsac_baseline = -0.1154 (target >= +0.01: NOT MET), negative across all three thresholds (-0.1154/-0.0888/-0.0574 at 5/10/20). Per-pair: ours better on 516 / worse on 984 / equal 0 of 1500 (median delta -0.47 deg). differentiable_ok=TRUE (autograd finite on all 1500). INTERPRETATION (pending independent evaluator): this points toward FALSIFICATION of the hypothesis -- most of M-011 F-008 +0.0279 gain was vs a WEAK (vanilla RANSAC) baseline; against a modern strong robust estimator the differentiable refinement does NOT win. The diff-IRLS is RANSAC-seeded, so it inherits RANSAC-quality init then only mildly reweights -- it cannot recover the ground MAGSAC++ gains from a better hypothesis-sampling strategy. Caveats: single seed=0 (not seed-averaged); ours init is still RANSAC not MAGSAC (the keep-best anchor is the RANSAC pose), so this measures diff-IRLS-on-RANSAC-init vs MAGSAC++, the honest apples-to-apples for the F-008 claim. I do NOT self-grade: the independent evaluator re-derives this number.",
+  "pass_overall": false
+}

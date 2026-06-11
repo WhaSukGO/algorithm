@@ -1,0 +1,155 @@
+{
+  "oracle": "eval_pose_auc",
+  "split": "scannet1500",
+  "matches_dir": "runs/matches",
+  "n_pairs": 10,
+  "is_full_split": false,
+  "expected_pairs": 1500,
+  "matcher": {
+    "device": "cuda",
+    "max_keypoints": 2048,
+    "features": "superpoint",
+    "all_images_resolved": true
+  },
+  "seed": 0,
+  "baseline": {
+    "method": "cv2-ransac-recoverpose",
+    "ransac_thresh_px": 0.5,
+    "ransac_conf": 0.99999,
+    "ransac_seed": 0,
+    "auc": {
+      "auc5": 0.43908232829055827,
+      "auc10": 0.6536462995106056,
+      "auc20": 0.7768231497553029
+    }
+  },
+  "ours": {
+    "method": "diff-irls-essential",
+    "robust_loss": "cauchy",
+    "irls_iters": 10,
+    "robust_c_px": 1.5,
+    "init_seed": 0,
+    "n_used_seed": 10,
+    "differentiable_ok": true,
+    "n_grad_checked": 10,
+    "auc": {
+      "auc5": 0.43908232829054183,
+      "auc10": 0.653646299510596,
+      "auc20": 0.776823149755298
+    }
+  },
+  "gain": {
+    "auc5": -1.6431300764452317e-14,
+    "auc10": -9.547918011776346e-15,
+    "auc20": -4.884981308350689e-15
+  },
+  "pose_auc5_gain_vs_ransac_baseline": -1.6431300764452317e-14,
+  "per_pair_delta": {
+    "n": 10,
+    "n_ours_better": 0,
+    "n_ours_worse": 0,
+    "n_equal": 10,
+    "median_deg": 0.0,
+    "mean_deg": -9.628964292573982e-14,
+    "p10_deg": -3.6238789746789734e-13,
+    "p90_deg": 3.0322411248562273e-13,
+    "max_gain_deg": 3.4638958368304884e-13,
+    "max_loss_deg": -1.0419443086107094e-12
+  },
+  "secondary_metrics": {
+    "pose_auc5_ours": 0.43908232829054183,
+    "pose_auc5_ransac_baseline": 0.43908232829055827,
+    "pose_auc10_gain_vs_ransac_baseline": -9.547918011776346e-15,
+    "pose_auc20_gain_vs_ransac_baseline": -4.884981308350689e-15,
+    "per_pair_delta_median": 0.0,
+    "differentiable_ok": true
+  },
+  "target": {
+    "metric": "pose_auc5_gain_vs_ransac_baseline",
+    "op": "ge",
+    "value": 0.01,
+    "met": false
+  },
+  "per_pair_delta_rows": [
+    {
+      "index": 0,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 2.2529826345272705,
+      "ours_error_deg": 2.2529826345272705,
+      "delta_deg": 0.0,
+      "used_seed": true
+    },
+    {
+      "index": 1,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 2.101969452308997,
+      "ours_error_deg": 2.1019694523086505,
+      "delta_deg": 3.4638958368304884e-13,
+      "used_seed": true
+    },
+    {
+      "index": 2,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 7.306068777066718,
+      "ours_error_deg": 7.306068777066718,
+      "delta_deg": 0.0,
+      "used_seed": true
+    },
+    {
+      "index": 3,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 0.699630285090744,
+      "ours_error_deg": 0.6996302850917859,
+      "delta_deg": -1.0419443086107094e-12,
+      "used_seed": true
+    },
+    {
+      "index": 4,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 1.696800140483541,
+      "ours_error_deg": 1.696800140483541,
+      "delta_deg": 0.0,
+      "used_seed": true
+    },
+    {
+      "index": 5,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 2.445752970870288,
+      "ours_error_deg": 2.4457529708699894,
+      "delta_deg": 2.984279490192421e-13,
+      "used_seed": true
+    },
+    {
+      "index": 6,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 39.133215089089354,
+      "ours_error_deg": 39.133215089089354,
+      "delta_deg": 0.0,
+      "used_seed": true
+    },
+    {
+      "index": 7,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 2.5405218347783816,
+      "ours_error_deg": 2.5405218347786684,
+      "delta_deg": -2.8688162956314045e-13,
+      "used_seed": true
+    },
+    {
+      "index": 8,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 6.628225807521134,
+      "ours_error_deg": 6.628225807521134,
+      "delta_deg": 0.0,
+      "used_seed": true
+    },
+    {
+      "index": 9,
+      "scene": "scene0707_00",
+      "baseline_error_deg": 2.616452534825729,
+      "ours_error_deg": 2.6164525348260077,
+      "delta_deg": -2.788880237858393e-13,
+      "used_seed": true
+    }
+  ]
+}

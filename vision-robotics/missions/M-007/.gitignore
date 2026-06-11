@@ -1,0 +1,18 @@
+# M-007 sandbox — keep heavy + reproducible-from-image artifacts out of git.
+# The pillar manual ("Standard sandbox layout") requires runs/data to be
+# gitignored AND sync-excluded. download_kitti.py writes ~2-3 GB of KITTI
+# color frames here; they must never be committed.
+
+# Raw + assembled benchmark data (KITTI seq 00/09 color, ~2-3 GB).
+runs/data/
+
+# Build logs are kept (audit trail) — do NOT ignore runs/build_iter*.log.
+
+# Measured outputs: keep the small JSON + overlay.html + trajectory/poses,
+# but never the cached satellite tiles (binary, re-fetchable at build/run).
+runs/MEASURED-*/tiles/
+
+# Python / OS noise.
+__pycache__/
+*.pyc
+.DS_Store

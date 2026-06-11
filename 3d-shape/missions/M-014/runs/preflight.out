@@ -1,0 +1,76 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 423B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.37kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.6
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1.6
+#3 DONE 1.4s
+
+#5 docker-image://docker.io/docker/dockerfile:1.6@sha256:ac85f380a63b13dfcefa89046420e1781752bab202122f8f50032edf31be0021
+#5 resolve docker.io/docker/dockerfile:1.6@sha256:ac85f380a63b13dfcefa89046420e1781752bab202122f8f50032edf31be0021 0.0s done
+#5 CACHED
+
+#6 [internal] load metadata for docker.io/library/blueberry-base:latest
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [1/2] FROM docker.io/library/blueberry-base:latest@sha256:4aefcef2a1524f65f41bc860b86429540904f79a2a03fa68e01428ef8bdc6735
+#8 resolve docker.io/library/blueberry-base:latest@sha256:4aefcef2a1524f65f41bc860b86429540904f79a2a03fa68e01428ef8bdc6735
+#8 ...
+
+#9 [auth] library/blueberry-base:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#8 [1/2] FROM docker.io/library/blueberry-base:latest@sha256:4aefcef2a1524f65f41bc860b86429540904f79a2a03fa68e01428ef8bdc6735
+#8 ...
+
+#10 [auth] library/blueberry-base:pull token for registry-1.docker.io
+#10 DONE 0.0s
+
+#8 [1/2] FROM docker.io/library/blueberry-base:latest@sha256:4aefcef2a1524f65f41bc860b86429540904f79a2a03fa68e01428ef8bdc6735
+#8 resolve docker.io/library/blueberry-base:latest@sha256:4aefcef2a1524f65f41bc860b86429540904f79a2a03fa68e01428ef8bdc6735 1.8s done
+#8 CACHED
+
+#11 [2/2] WORKDIR /workspace
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:97a77b95f512517d59a87df64bb7fcb67f2b50928a3c0dcb4ae49ca6031182d8 0.0s done
+#12 exporting config sha256:2c3a99daf3f26bb683133a0153a18c7a0146e6895f4fbd5176c43d9cc9c83c1f 0.0s done
+#12 exporting attestation manifest sha256:6294da0ebc7863de61e6bdad7c7c21441290d9db641e16d6c9abe38970fda3ee 0.0s done
+#12 exporting manifest list sha256:471a3f6614dec501ea53dd29ea4b32c6813f8e3bba7dadbd4019adae213bf243 0.0s done
+#12 naming to docker.io/library/blueberry-m014-depth:latest done
+#12 unpacking to docker.io/library/blueberry-m014-depth:latest 0.0s done
+#12 DONE 0.2s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.1.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+{"probe": "M-014-preflight", "ok": true, "checks": {"torch_import": "ok", "torch_version": "2.3.1", "cuda_build_version": "12.1", "cuda_available": "ok", "device_name": "NVIDIA GeForce RTX 3080 Laptop GPU", "compute_capability": "8.6", "cuda_matmul": "ok", "concurrency_model": "single-process (no multiprocess / CUDA-IPC)"}}

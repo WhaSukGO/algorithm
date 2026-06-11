@@ -1,0 +1,41 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.1.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+{
+  "mission": "M-012",
+  "preflight_ok": true,
+  "checks": {
+    "torch_cuda": {
+      "ok": true,
+      "detail": "torch 2.3.1, device NVIDIA GeForce RTX 3080 Laptop GPU"
+    },
+    "single_process_cuda_matmul": {
+      "ok": true,
+      "detail": "512x512 GPU matmul ok, sum=5646.171"
+    },
+    "frozen_matcher_imports": {
+      "ok": true,
+      "detail": "lightglue.{SuperPoint,LightGlue} import ok (stock wheels)"
+    },
+    "pose_deps": {
+      "ok": true,
+      "detail": "opencv 4.13.0, findEssentialMat+recoverPose present"
+    },
+    "single_process_invariant": {
+      "ok": true,
+      "detail": "single-process ok (mp start_method=None); mission spawns no CUDA-sharing children"
+    }
+  }
+}

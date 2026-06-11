@@ -1,0 +1,52 @@
+# M-013 sandbox — is the diff-pose beat robust to MAGSAC++? (A2).
+#
+# IDENTICAL runtime contract to M-011 (the mission deliberately changes only
+# the baseline solver family in src code, never the container). The build
+# context is THIS sandbox (greenfield rule v3-A: the M-013 dir is the only
+# writable surface). Image tag is mission-scoped (blueberry-m013-pose) so a
+# fresh build never clobbers M-011's image, but the science path reuses
+# M-011's cached matches and is CPU-only, so a fresh build is optional.
+#
+# SINGLE-PROCESS GPU ONLY (host rule + [[host_wsl2_no_cuda_ipc]]): everything
+# runs in ONE process. No `ipc: host` / shm machinery (M-006's spawn remedy
+# does not apply — nothing spawns CUDA-sharing children).
+#
+# Build-time GPU is NOT used: `build.gpus` is HARD-REJECTED by this host's
+# compose (M-007 Trap #5). The GPU reservation lives ONLY under runtime
+# `deploy.resources`.
+#
+# Service name `vision-robotics` matches the pillar oracle invocation
+# convention (`docker compose run --rm vision-robotics ...`).
+services:
+  vision-robotics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Keep in sync with the Dockerfile default; this is the frozen pin
+        # (same SHA as M-011 — identical frozen matcher, apples-to-apples).
+        LIGHTGLUE_SHA: eb42fee2d71449efb0aa5c10549752b5d75384d8
+    image: blueberry-m013-pose:latest
+    working_dir: /workspace
+    volumes:
+      # The M-013 sandbox is the only writable surface (greenfield rule v3-A).
+      # runs/MEASURED-001/metrics.json lands here.
+      - .:/workspace
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Runtime arch pin (base image already baked the build-time pin).
+      - TORCH_CUDA_ARCH_LIST=8.6
+      # cp949 crash guard (M-009): force UTF-8 for all child python I/O.
+      - PYTHONUTF8=1
+      - PYTHONIOENCODING=utf-8
+    # Runtime GPU reservation — the only place GPU is requested. (The M-013
+    # science path is CPU-only; the reservation is kept for parity with M-011
+    # so a fresh container could re-run the frozen matcher if ever needed.)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

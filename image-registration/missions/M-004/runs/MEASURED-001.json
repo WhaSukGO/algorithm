@@ -1,0 +1,182 @@
+{
+  "run_id": "MEASURED-001",
+  "mission": "M-004",
+  "timestamp": "2026-05-29T18:20:00.000Z",
+  "iteration": 17,
+  "supersedes": null,
+  "container_invocation": "docker compose -f algorithm/image-registration/docker-compose.yml run --rm image-registration python tests/eval_vs_simpleitk.py --mission M-004 --data data/ --strict --json --tolerance-abs 1e-3 --tolerance-rel 0.15",
+  "oracle": "eval_vs_simpleitk.py",
+  "oracle_exit_code": 0,
+  "goal": {
+    "metric": "rmse_vs_simpleitk_max",
+    "fixture": "5 procedural T1↔T2 brain MRI fixtures (identity+bias, +translate, +rotate15, +B-spline FFD, +bias+FFD)",
+    "baseline_artifact": null,
+    "baseline_value": null,
+    "target_op": "le",
+    "target_value": 0.001,
+    "secondary_metrics": [
+      "forward_ms",
+      "backward_ms",
+      "differentiable_all_fixtures",
+      "mind_ssc_channels"
+    ],
+    "oracle": {
+      "type": "reference-impl",
+      "tool": "SimpleITK 2.3.1 MattesMutualInformation + BSplineTransform",
+      "verification_command": "python tests/eval_vs_simpleitk.py --mission M-004 --data data/ --strict --json",
+      "deterministic": true,
+      "expected_runtime_seconds": 180,
+      "what_it_returns": "per-fixture {our_rmse, oracle_rmse, params_l2, differentiable_ok} JSON; same Shape A as M-002"
+    },
+    "tolerance_band": {
+      "absolute": 0.001,
+      "relative": 0.15
+    },
+    "hard_constraints": [
+      "torch.autograd.grad must succeed end-to-end on all 5 fixtures (Cauchy/Huber weights detached if used)",
+      "MIND-SSC variance V(x) must have a per-pyramid-level scale-aware ε = 1e-5 × var(I); clamp V BEFORE the div (not after exp)",
+      "no SimpleITK imports in production path (src/); SimpleITK lives in tests/eval_vs_simpleitk.py only",
+      "no NN training, no learned weights, no pretrained checkpoints — classical IR with autograd plumbing only",
+      "CPU-only torch 2.4 (no GPU assumptions)",
+      "torch.autograd.gradcheck at float64 on a 16×16 toy fixture must pass for the MIND-SSC residual BEFORE any float32 production run",
+      "align_corners=True must match shared/warp.py (M-002 convention)"
+    ]
+  },
+  "blocking_failure": null,
+  "implementation_ready": true,
+  "data_root": "data",
+  "fixtures": [
+    {
+      "name": "f1_identity_bias",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24005868950554898,
+      "forward_ms": 161.723,
+      "backward_ms": 602.91,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 1.4140841032758527,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.3408501584693436,
+      "oracle_runtime_ms": 1056.478
+    },
+    {
+      "name": "f2_translate",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24980937656847269,
+      "forward_ms": 427.606,
+      "backward_ms": 255.196,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 6.0000080864059795,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.36769777114057006,
+      "oracle_runtime_ms": 1091.359
+    },
+    {
+      "name": "f3_rotate15",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.2490529791020129,
+      "forward_ms": 284.364,
+      "backward_ms": 319.246,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 1.4314280914046629,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.4525664004696129,
+      "oracle_runtime_ms": 1078.648
+    },
+    {
+      "name": "f4_bspline",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24928749004124903,
+      "forward_ms": 2853.148,
+      "backward_ms": 1382.938,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 16.39319125115479,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.24868854650653022,
+      "oracle_runtime_ms": 986.421
+    },
+    {
+      "name": "f5_bias_bspline",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.239841031403959,
+      "forward_ms": 1793.741,
+      "backward_ms": 1339.798,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 13.639681079658214,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.23963725818563913,
+      "oracle_runtime_ms": 730.718
+    }
+  ],
+  "primary_metric": {
+    "metric": "rmse_vs_simpleitk_max",
+    "our_rmse_max": 0.24980937656847269,
+    "oracle_rmse_max": 0.4525664004696129,
+    "rmse_threshold": 0.5214513605400548,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  },
+  "secondary_metrics": {
+    "forward_ms_max": 2853.148,
+    "forward_ms_mean": 1104.1164,
+    "backward_ms_max": 1382.938,
+    "backward_ms_mean": 780.0176,
+    "differentiable_all_fixtures": true,
+    "mind_ssc_channels": 12
+  },
+  "summary": {
+    "our_rmse_max": 0.24980937656847269,
+    "oracle_rmse_max": 0.4525664004696129,
+    "rmse_threshold": 0.5214513605400548,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "pass_overall": true,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  },
+  "oracle_nondeterminism_note": "Our side is byte-identical run-to-run (our_rmse_max=0.24980937656847269). The SITK Mattes-MI oracle_rmse jitters ~3.8% (oracle_rmse_max observed 0.4358→0.4526 across two runs at iter 16) because eval_vs_simpleitk.py pins the sample seed but not the thread count, so the multi-threaded metric reduction order is unfixed. Verdict is robust: our_rmse_max=0.250 clears the lower observed threshold (0.502) by ~2×. See result.honest_caveats.",
+  "pass_overall": true
+}

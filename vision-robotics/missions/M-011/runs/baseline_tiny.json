@@ -1,0 +1,204 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.1.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+{
+  "method": "cv2-ransac-recoverpose",
+  "ransac_thresh_px": 0.5,
+  "ransac_conf": 0.99999,
+  "ransac_seed": 0,
+  "n_pairs": 25,
+  "auc": {
+    "auc5": 0.5921314459085029,
+    "auc10": 0.7360657229542514,
+    "auc20": 0.8646964436353326
+  },
+  "per_pair": [
+    {
+      "index": 0,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 525,
+      "n_inliers": 202,
+      "pose_error_deg": 2.3659877604876387
+    },
+    {
+      "index": 1,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 485,
+      "n_inliers": 175,
+      "pose_error_deg": 0.5033360778390936
+    },
+    {
+      "index": 2,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 168,
+      "n_inliers": 44,
+      "pose_error_deg": 4.239449085011036
+    },
+    {
+      "index": 3,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 249,
+      "n_inliers": 67,
+      "pose_error_deg": 12.232311553996198
+    },
+    {
+      "index": 4,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 198,
+      "n_inliers": 57,
+      "pose_error_deg": 10.417902490897557
+    },
+    {
+      "index": 5,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 543,
+      "n_inliers": 191,
+      "pose_error_deg": 1.8786417469876822
+    },
+    {
+      "index": 6,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 644,
+      "n_inliers": 260,
+      "pose_error_deg": 0.4312883865402468
+    },
+    {
+      "index": 7,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 495,
+      "n_inliers": 164,
+      "pose_error_deg": 1.8132813203855354
+    },
+    {
+      "index": 8,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 542,
+      "n_inliers": 203,
+      "pose_error_deg": 0.9462362169467159
+    },
+    {
+      "index": 9,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 395,
+      "n_inliers": 134,
+      "pose_error_deg": 3.934883700990436
+    },
+    {
+      "index": 10,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 673,
+      "n_inliers": 246,
+      "pose_error_deg": 0.641946451262444
+    },
+    {
+      "index": 11,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 669,
+      "n_inliers": 266,
+      "pose_error_deg": 0.35470055632590486
+    },
+    {
+      "index": 12,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 962,
+      "n_inliers": 300,
+      "pose_error_deg": 1.0937013144510392
+    },
+    {
+      "index": 13,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 460,
+      "n_inliers": 195,
+      "pose_error_deg": 0.8080742090022541
+    },
+    {
+      "index": 14,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 923,
+      "n_inliers": 258,
+      "pose_error_deg": 0.9799771214389192
+    },
+    {
+      "index": 15,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 650,
+      "n_inliers": 235,
+      "pose_error_deg": 4.409730211027363
+    },
+    {
+      "index": 16,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 355,
+      "n_inliers": 135,
+      "pose_error_deg": 0.4008104487325258
+    },
+    {
+      "index": 17,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 202,
+      "n_inliers": 51,
+      "pose_error_deg": 13.626259540978197
+    },
+    {
+      "index": 18,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 723,
+      "n_inliers": 290,
+      "pose_error_deg": 4.010497170894722
+    },
+    {
+      "index": 19,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 515,
+      "n_inliers": 209,
+      "pose_error_deg": 0.08361908486409868
+    },
+    {
+      "index": 20,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 724,
+      "n_inliers": 316,
+      "pose_error_deg": 0.4613146303314509
+    },
+    {
+      "index": 21,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 455,
+      "n_inliers": 167,
+      "pose_error_deg": 2.5914965812851296
+    },
+    {
+      "index": 22,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 435,
+      "n_inliers": 169,
+      "pose_error_deg": 1.6394987767259512
+    },
+    {
+      "index": 23,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 473,
+      "n_inliers": 191,
+      "pose_error_deg": 2.3481421186053097
+    },
+    {
+      "index": 24,
+      "scene": "0022_0.1_0.3",
+      "n_matches": 251,
+      "n_inliers": 75,
+      "pose_error_deg": 2.2518213968153193
+    }
+  ]
+}

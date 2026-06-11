@@ -1,0 +1,106 @@
+{
+  "run_id": "MEASURED-001",
+  "mission": "M-012",
+  "timestamp": "2026-06-01T09:40:00Z",
+  "iteration": 16,
+  "supersedes": null,
+  "container_invocation": "docker compose run --rm -T vision-robotics python tests/eval_pose_auc.py --dataset scannet1500 --out runs/MEASURED-001/metrics_rerun.json (promoted over metrics.json after the iter-13 differentiable_ok gate-accounting fix; matcher cache unchanged, oracle is a read-only function of runs/matches)",
+  "oracle": "eval_pose_auc.py",
+  "oracle_exit_code": 1,
+  "oracle_exit_note": "exit 1 is the oracle's TARGET-MISS signal on a VALID artifact (eval_pose_auc.py returns 0 iff target met, else 1), NOT a crash. The measurement is admissible; the gain is +0.0053 < +0.01.",
+  "oracle_tool": "tests/eval_pose_auc.py (verification_command) -- copied VERBATIM from M-011 with ONLY the dataset interface changed (--dataset scannet1500). Reads the cached FROZEN SuperPoint+LightGlue correspondences under runs/matches (1500 ScanNet-1500 indoor pairs), runs the EXTERNAL cv2.findEssentialMat(RANSAC,seed=0)+recoverPose baseline AND the lab diff-IRLS (Cauchy, 10 iters, RANSAC-seeded keep-best) over the IDENTICAL caches, scores BOTH by the SAME metrics/pose_auc (angular R+t error, E 180-fold, AUC@5/10/20 over the error CDF). differentiable_ok = torch.autograd.grad finite end-to-end pixel->pose on every posable (>=8-match) pair. CPU float64, no oracle RNG (v3-C byte-stable).",
+  "raw_oracle_stdout": "MEASURED-001/metrics.json",
+  "goal": {
+    "metric": "pose_auc5_gain_vs_ransac_baseline",
+    "fixture": "Frozen pretrained SuperPoint+LightGlue correspondences on ScanNet-1500 (standard 1500 indoor test pairs) with the IDENTICAL matcher config and RANSAC seed used in M-011 -- apples-to-apples, NO re-tuning. Baseline = cv2.findEssentialMat(RANSAC)+recoverPose; ours = differentiable IRLS (Cauchy) essential-matrix refinement on the SAME correspondences. Measured = ours AUC@5 minus baseline AUC@5, same pairs.",
+    "baseline_artifact": null,
+    "baseline_value": null,
+    "target_op": "ge",
+    "target_value": 0.01,
+    "secondary_metrics": [
+      "pose_auc10_gain_vs_ransac_baseline",
+      "pose_auc20_gain_vs_ransac_baseline"
+    ],
+    "tolerance_band": {
+      "absolute": 0.0001,
+      "relative": 0.0
+    }
+  },
+  "blocking_failure": null,
+  "implementation_ready": true,
+  "apples_to_apples": {
+    "n_pairs": 1500,
+    "is_full_split": true,
+    "matcher": {
+      "device": "cuda",
+      "max_keypoints": 2048,
+      "features": "superpoint",
+      "all_images_resolved": true
+    },
+    "seed": 0,
+    "note": "baseline and ours consume the IDENTICAL frozen-matcher caches (runs/matches), same pair list/order; recall over the complete fixed 1500-pair set (failed/unposable pose = 180 deg for BOTH methods). The frozen SuperPoint+LightGlue front-end, every solver hyperparameter (RANSAC seed=0, thresh 0.5px, Cauchy c=1.5px, IRLS iters=10) and the LightGlue SHA are BYTE-IDENTICAL to M-011 (SHA256-verified copies) -- the ONLY change vs M-011 is the dataset (ScanNet-1500 indoor instead of MegaDepth-1500 outdoor). No re-matching, no per-method tuning, no cherry-picking. This is the generalization test."
+  },
+  "fixtures": [
+    {
+      "name": "scannet1500",
+      "split": "scannet1500",
+      "n_pairs": 1500,
+      "baseline_method": "cv2-ransac-recoverpose",
+      "baseline_auc5": 0.15692059050328536,
+      "baseline_auc10": 0.3156358646830688,
+      "baseline_auc20": 0.4812012849167268,
+      "ours_method": "diff-irls-essential",
+      "ours_robust_loss": "cauchy",
+      "ours_irls_iters": 10,
+      "ours_auc5": 0.16217478129675097,
+      "ours_auc10": 0.32337524205900303,
+      "ours_auc20": 0.4889919361439702,
+      "gain_auc5": 0.0052541907934656185,
+      "gain_auc10": 0.00773937737593422,
+      "gain_auc20": 0.0077906512272433726,
+      "differentiable_ok": true,
+      "n_grad_checked": 1456,
+      "n_used_seed": 1235,
+      "per_pair_n_better": 143,
+      "per_pair_n_worse": 105,
+      "per_pair_n_equal": 1252,
+      "per_pair_median_deg": 0.0,
+      "per_pair_mean_deg": -0.4043865957800232,
+      "per_pair_p10_deg": -2.331912440922679e-13,
+      "per_pair_p90_deg": 8.776757098871734e-13,
+      "per_pair_max_gain_deg": 138.51809187561298,
+      "per_pair_max_loss_deg": -134.8145678631859
+    }
+  ],
+  "primary_metric": {
+    "metric": "pose_auc5_gain_vs_ransac_baseline",
+    "pose_auc5_gain_vs_ransac_baseline": 0.0052541907934656185,
+    "target_op": "ge",
+    "target_value": 0.01,
+    "pass": false,
+    "baseline_auc5": 0.15692059050328536,
+    "ours_auc5": 0.16217478129675097,
+    "tolerance_absolute": 0.0001,
+    "tolerance_relative": 0.0
+  },
+  "secondary_metrics": {
+    "pose_auc5_ours": 0.16217478129675097,
+    "pose_auc5_ransac_baseline": 0.15692059050328536,
+    "pose_auc10_gain_vs_ransac_baseline": 0.00773937737593422,
+    "pose_auc20_gain_vs_ransac_baseline": 0.0077906512272433726,
+    "per_pair_delta_median": 0.0,
+    "differentiable_ok": true
+  },
+  "summary": {
+    "pass_overall": false,
+    "pose_auc5_gain": 0.0052541907934656185,
+    "pose_auc10_gain": 0.00773937737593422,
+    "pose_auc20_gain": 0.0077906512272433726,
+    "differentiable_ok": true,
+    "is_full_split": true,
+    "target_op": "ge",
+    "target_value": 0.01
+  },
+  "honest_note": "GENERALIZATION TEST of F-008/A-001 (the M-011 +0.0279 AUC@5 win on outdoor MegaDepth-1500) to a SECOND, INDOOR benchmark with the SAME engine and ZERO re-tuning. On the FULL ScanNet-1500 the lab differentiable robust IRLS pose solver scores AUC@5=0.1622 vs the standard cv2-RANSAC baseline 0.1569 on the IDENTICAL frozen SP+LG correspondences -> PRIMARY pose_auc5_gain=+0.0053, BELOW the +0.01 generalization target (NOT met). Positive but shrinking across thresholds (+0.0053/+0.0077/+0.0078 at 5/10/20). DISTRIBUTION (report-the-spread): n_used_seed=1235/1500 -- ~82% of pairs keep-best back to the RANSAC seed (ours == baseline pose, zero contribution), only 265 pairs refine beyond the seed, of which 143 improve / 105 REGRESS / 1252 equal. The per-pair MEAN delta is NEGATIVE (-0.40 deg, max_gain +138.5 / max_loss -134.8 deg) -- the small POSITIVE AUC@5 gain comes from tightening many small-error pairs under the 5deg knee while a handful of pairs regress badly in the tail; the win margin (143 vs 105) is far thinner than M-011's outdoor 228 vs 42. Baseline AUC@5=0.1569 is a healthy indoor cv2-RANSAC number (low-texture ScanNet is intrinsically harder than outdoor MegaDepth's 0.4291), confirming the reference is the honest standard solver, NOT nerfed. differentiable_ok=TRUE on all 1456 posable (>=8-match) pairs after the iter-13 gate-accounting fix (the 44 sub-8-match unposable pairs are 180deg recall failures for BOTH methods, not differentiability failures); the fix changed NO pose/AUC/hyperparameter/seed/SHA (gain byte-identical pre/post). READING: this FORESHADOWS a clean BET-1 FALSIFICATION -- the M-011 win does NOT generalize above the +0.01 bar to indoor ScanNet (+0.0053 << +0.0279), re-scoping it toward a MegaDepth/outdoor-leaning effect. But the final confirmed/falsified call belongs to the independent evaluator (Organ 1) + the evaluating turn, NOT this artifact. Caveats: one fixed RANSAC seed=0 (not seed-averaged); translation error angular (E up-to-scale) so AUC scale-free; gain is positive in SIGN so it is not a delta<=0 hard falsification of directionality, only of the +0.01 generalization magnitude.",
+  "pass_overall": false
+}

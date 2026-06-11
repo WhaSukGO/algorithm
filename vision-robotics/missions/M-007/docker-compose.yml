@@ -1,0 +1,44 @@
+# M-007 sandbox — DPV-SLAM++ on KITTI Odometry seq 00 + 09 (GPU-enabled).
+#
+# Service name MUST stay "vision-robotics": the mission oracle (code_plan Step 6)
+# runs `docker compose run --rm vision-robotics sh -c 'python tests/eval_kitti.py ...'`.
+# Renaming the service breaks the oracle invocation.
+#
+# Counter-design to M-006: DPV-SLAM++ is single-process, so there is deliberately
+# NO `ipc: host` / shm machinery here (that was M-006's CUDA-IPC remedy for a
+# spawn-based architecture; M-007 picked an algorithm that never spawns CUDA-tensor
+# workers, so the whole WSL2 CUDA-IPC wall — M-006 Trap #14 — does not apply).
+services:
+  vision-robotics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # NO `build.gpus` here — Trap #5 (CONFIRMED iter 4): this host's Docker Compose
+      # (v2.37.1-desktop.1) HARD-REJECTS `build.gpus` ("services.<svc>.build Additional
+      # property gpus is not allowed"); the Desktop-bundled schema lacks the key entirely
+      # even though it is documented for Compose ≥ 2.30, so `docker compose build` refuses
+      # to run at all. Build-time GPU is not actually needed: the Dockerfile pins
+      # ENV TORCH_CUDA_ARCH_LIST=8.6, so DPVO setup.py cross-compiles the sm_86 kernels
+      # deterministically with no GPU present (it never autodetects when the arch list is
+      # set). This relaxes spec hard-constraint #3's literal "gpus: all under build" wording
+      # while satisfying its intent (sm_86 kernels actually built for the 3080) — surfaced
+      # in the postmortem. The GPU is supplied at RUNTIME via deploy.resources below.
+    image: blueberry-m007-dpvslam:latest
+    working_dir: /workspace
+    volumes:
+      # Sandbox is the only writable surface (greenfield rule v3-A).
+      - .:/workspace
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Runtime arch pin (mirrors the Dockerfile ENV). Compose `environment:` reaches
+      # only RUNTIME — the build-time pin lives in the Dockerfile (M-006 Trap #1a).
+      - TORCH_CUDA_ARCH_LIST=8.6
+    # Runtime GPU reservation (the actual ~minutes-long DPV-SLAM++ run uses this).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

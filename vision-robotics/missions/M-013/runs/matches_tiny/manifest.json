@@ -1,0 +1,185 @@
+{
+  "device": "cuda",
+  "max_keypoints": 2048,
+  "lightglue_features": "superpoint",
+  "n_pairs": 25,
+  "pairs": [
+    {
+      "index": 0,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 525,
+      "cache": "pair_00000.npz"
+    },
+    {
+      "index": 1,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 485,
+      "cache": "pair_00001.npz"
+    },
+    {
+      "index": 2,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 168,
+      "cache": "pair_00002.npz"
+    },
+    {
+      "index": 3,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 249,
+      "cache": "pair_00003.npz"
+    },
+    {
+      "index": 4,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 198,
+      "cache": "pair_00004.npz"
+    },
+    {
+      "index": 5,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 543,
+      "cache": "pair_00005.npz"
+    },
+    {
+      "index": 6,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 644,
+      "cache": "pair_00006.npz"
+    },
+    {
+      "index": 7,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 495,
+      "cache": "pair_00007.npz"
+    },
+    {
+      "index": 8,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 542,
+      "cache": "pair_00008.npz"
+    },
+    {
+      "index": 9,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 395,
+      "cache": "pair_00009.npz"
+    },
+    {
+      "index": 10,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 673,
+      "cache": "pair_00010.npz"
+    },
+    {
+      "index": 11,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 669,
+      "cache": "pair_00011.npz"
+    },
+    {
+      "index": 12,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 962,
+      "cache": "pair_00012.npz"
+    },
+    {
+      "index": 13,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 460,
+      "cache": "pair_00013.npz"
+    },
+    {
+      "index": 14,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 923,
+      "cache": "pair_00014.npz"
+    },
+    {
+      "index": 15,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 650,
+      "cache": "pair_00015.npz"
+    },
+    {
+      "index": 16,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 355,
+      "cache": "pair_00016.npz"
+    },
+    {
+      "index": 17,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 202,
+      "cache": "pair_00017.npz"
+    },
+    {
+      "index": 18,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 723,
+      "cache": "pair_00018.npz"
+    },
+    {
+      "index": 19,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 515,
+      "cache": "pair_00019.npz"
+    },
+    {
+      "index": 20,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 724,
+      "cache": "pair_00020.npz"
+    },
+    {
+      "index": 21,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 455,
+      "cache": "pair_00021.npz"
+    },
+    {
+      "index": 22,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 435,
+      "cache": "pair_00022.npz"
+    },
+    {
+      "index": 23,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 473,
+      "cache": "pair_00023.npz"
+    },
+    {
+      "index": 24,
+      "scene": "0022_0.1_0.3",
+      "resolved": true,
+      "n_matches": 251,
+      "cache": "pair_00024.npz"
+    }
+  ],
+  "all_images_resolved": true,
+  "tiny_subset_of": "runs/matches"
+}

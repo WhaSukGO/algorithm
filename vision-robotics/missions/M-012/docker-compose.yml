@@ -1,0 +1,46 @@
+# M-012 sandbox — generalization test of M-011's differentiable robust two-view
+# pose on frozen SP+LightGlue, swapping MegaDepth-1500 for ScanNet-1500.
+#
+# SINGLE-PROCESS GPU ONLY (host rule + [[host_wsl2_no_cuda_ipc]]): LightGlue
+# inference and the IRLS pose solver both run in ONE process. There is
+# deliberately NO `ipc: host` / shm machinery — that was M-006's remedy for a
+# spawn-based architecture, and the WSL2 CUDA-IPC wall does not apply when
+# nothing spawns CUDA-sharing children.
+#
+# Build-time GPU is NOT used: `build.gpus` is HARD-REJECTED by this host's
+# compose (M-007 Trap #5). LightGlue needs no GPU at build (pure-pip wheels).
+# The GPU reservation lives ONLY under runtime `deploy.resources`.
+#
+# Service name `vision-robotics` matches the pillar oracle invocation
+# convention (`docker compose run --rm vision-robotics ...`).
+services:
+  vision-robotics:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Keep in sync with the Dockerfile default; SAME frozen pin as M-011
+        # (generalization test — identical matcher, no re-tuning).
+        LIGHTGLUE_SHA: eb42fee2d71449efb0aa5c10549752b5d75384d8
+    image: blueberry-m012-pose:latest
+    working_dir: /workspace
+    volumes:
+      # The M-012 sandbox is the only writable surface (greenfield rule v3-A).
+      # runs/MEASURED-001/metrics.json + overlay.* land here.
+      - .:/workspace
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Runtime arch pin (base image already baked the build-time pin).
+      - TORCH_CUDA_ARCH_LIST=8.6
+      # cp949 crash guard (M-009): force UTF-8 for all child python I/O.
+      - PYTHONUTF8=1
+      - PYTHONIOENCODING=utf-8
+    # Runtime GPU reservation — the only place GPU is requested.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

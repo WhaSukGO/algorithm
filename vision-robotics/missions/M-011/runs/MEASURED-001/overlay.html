@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>M-011 — differentiable pose refinement vs RANSAC (MegaDepth-1500)</title>
+<style>
+  html,body{margin:0;background:#0b0e14;color:#e8edf4;font-family:system-ui,sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:22px}
+  h1{font-size:18px;margin:0 0 2px}
+  .sub{color:#9aa6b5;font-size:13px;margin:0 0 18px}
+  .panel{background:#141820;border-radius:10px;padding:16px 18px;margin:14px 0;
+    box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .head{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+  .sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:6px}
+  .legend span{font-size:12px;color:#e8edf4;margin-right:14px}
+  .verdict{font-size:14px;font-weight:700;color:#2ecc71}
+  .note{color:#9aa6b5;font-size:12px;line-height:1.55;margin-top:10px}
+  .kbd{background:#1c2430;border-radius:4px;padding:1px 6px;font-size:11px;color:#e8edf4}
+</style></head>
+<body><div class="wrap">
+  <h1>M-011 · differentiable robust pose vs cv2-RANSAC</h1>
+  <p class="sub">Full MegaDepth-1500 · identical frozen SuperPoint+LightGlue
+  correspondences · RANSAC seed 0 · apples-to-apples</p>
+
+  <div class="panel">
+    <div class="head legend">
+      <span class="verdict">WIN at all thresholds</span>
+      <span><i class="sw" style="background:#7b8794"></i>cv2-RANSAC + recoverPose (external)</span>
+      <span><i class="sw" style="background:#2ecc71"></i>differentiable IRLS essential (ours)</span>
+    </div>
+    <svg viewBox="0 0 640 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><line x1="56" y1="326.0" x2="624" y2="326.0" stroke="#222b38" stroke-width="1"/><text x="48" y="330.0" fill="#9aa6b5" font-size="11" text-anchor="end">0.0</text><line x1="56" y1="255.9" x2="624" y2="255.9" stroke="#222b38" stroke-width="1"/><text x="48" y="259.9" fill="#9aa6b5" font-size="11" text-anchor="end">0.2</text><line x1="56" y1="185.8" x2="624" y2="185.8" stroke="#222b38" stroke-width="1"/><text x="48" y="189.8" fill="#9aa6b5" font-size="11" text-anchor="end">0.4</text><line x1="56" y1="115.6" x2="624" y2="115.6" stroke="#222b38" stroke-width="1"/><text x="48" y="119.6" fill="#9aa6b5" font-size="11" text-anchor="end">0.6</text><line x1="56" y1="45.5" x2="624" y2="45.5" stroke="#222b38" stroke-width="1"/><text x="48" y="49.5" fill="#9aa6b5" font-size="11" text-anchor="end">0.8</text><rect x="99.3" y="175.6" width="46" height="150.4" fill="#7b8794" rx="3"/><text x="122.3" y="169.6" fill="#9aa6b5" font-size="11" text-anchor="middle">0.429</text><rect x="153.3" y="165.8" width="46" height="160.2" fill="#2ecc71" rx="3"/><text x="176.3" y="159.8" fill="#2ecc71" font-size="11" font-weight="600" text-anchor="middle">0.457</text><text x="149.3" y="143.8" fill="#2ecc71" font-size="12" font-weight="700" text-anchor="middle">+0.0279</text><text x="149.3" y="346.0" fill="#e8edf4" font-size="13" text-anchor="middle">AUC@5°</text><rect x="286.0" y="111.2" width="46" height="214.8" fill="#7b8794" rx="3"/><text x="309.0" y="105.2" fill="#9aa6b5" font-size="11" text-anchor="middle">0.613</text><rect x="340.0" y="104.9" width="46" height="221.1" fill="#2ecc71" rx="3"/><text x="363.0" y="98.9" fill="#2ecc71" font-size="11" font-weight="600" text-anchor="middle">0.631</text><text x="336.0" y="82.9" fill="#2ecc71" font-size="12" font-weight="700" text-anchor="middle">+0.0178</text><text x="336.0" y="346.0" fill="#e8edf4" font-size="13" text-anchor="middle">AUC@10°</text><rect x="472.7" y="59.4" width="46" height="266.6" fill="#7b8794" rx="3"/><text x="495.7" y="53.4" fill="#9aa6b5" font-size="11" text-anchor="middle">0.760</text><rect x="526.7" y="56.0" width="46" height="270.0" fill="#2ecc71" rx="3"/><text x="549.7" y="50.0" fill="#2ecc71" font-size="11" font-weight="600" text-anchor="middle">0.770</text><text x="522.7" y="34.0" fill="#2ecc71" font-size="12" font-weight="700" text-anchor="middle">+0.0098</text><text x="522.7" y="346.0" fill="#e8edf4" font-size="13" text-anchor="middle">AUC@20°</text><text x="16" y="18" fill="#9aa6b5" font-size="11">pose AUC (higher = better)</text></svg>
+  </div>
+
+  <div class="panel">
+    <svg viewBox="0 0 640 96" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif"><rect x="56.0" y="30" width="85.1" height="30" fill="#2ecc71"/><text x="98.6" y="49.0" fill="#0b0e14" font-size="11" font-weight="700" text-anchor="middle">228</text><rect x="141.1" y="30" width="15.7" height="30" fill="#ff6b6b"/><rect x="156.8" y="30" width="459.2" height="30" fill="#39414f"/><text x="386.4" y="49.0" fill="#0b0e14" font-size="11" font-weight="700" text-anchor="middle">1230</text><text x="56" y="22" fill="#9aa6b5" font-size="11">per-pair outcome (ours vs baseline, n=1500)</text><rect x="56" y="72" width="11" height="11" fill="#2ecc71" rx="2"/><text x="72" y="82" fill="#e8edf4" font-size="11">better 228</text><rect x="186" y="72" width="11" height="11" fill="#ff6b6b" rx="2"/><text x="202" y="82" fill="#e8edf4" font-size="11">worse 42</text><rect x="316" y="72" width="11" height="11" fill="#39414f" rx="2"/><text x="332" y="82" fill="#e8edf4" font-size="11">unchanged 1230</text></svg>
+    <p class="note">The headline gain is real but <b>modest and concentrated</b>:
+    of 1500 pairs the solver improves 228, hurts 42, and leaves
+    1230 unchanged (the soft IRLS reweighting keeps-best back to the RANSAC
+    estimate on most pairs). A 228-vs-42 margin is well above the
+    one-or-two-lucky-pair noise floor.</p>
+  </div>
+
+  <p class="note">
+  <b>differentiable_ok:</b> true (1500/1500 pairs — torch.autograd.grad
+  finite end-to-end through the pose estimate). This is the lab's
+  <b>first beat of an external baseline</b> (research-altitude Rung 3): the
+  M-002/004 implicit-differentiation engine generalized to two-view relative pose.
+  <br/><br/>
+  <b>What this figure is NOT:</b> the spec also asked for an epipolar /
+  correspondence overlay on real image pairs (to <i>see</i> the geometry tighten).
+  That needs the MegaDepth images re-fetched and is still outstanding — this
+  is the results-AUC oracle, not the geometry oracle.
+  Regenerate: <span class="kbd">python src/viz/make_overlay.py</span>.
+  Numbers are the committed full-1500 values (scorecard.json / commit a0277e3),
+  not re-read from the banner-contaminated metrics.json.
+  </p>
+</div></body></html>

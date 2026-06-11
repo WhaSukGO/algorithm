@@ -1,0 +1,12 @@
+# Don't ship build context that pollutes the image cache.
+.git
+.gitignore
+runs/
+data/
+weights/
+*.pyc
+__pycache__/
+node_modules/
+.next/
+*.tsbuildinfo
+.env*.local

@@ -1,0 +1,4 @@
+ Network m-014_default  Creating
+ Network m-014_default  Created
+ 3d-shape Pulling 
+ 3d-shape Warning pull access denied for blueberry-m014-depth, repository does not exist or may require 'docker login'

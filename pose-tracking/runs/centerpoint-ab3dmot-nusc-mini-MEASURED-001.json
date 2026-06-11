@@ -1,0 +1,91 @@
+{
+  "runId": "centerpoint-ab3dmot-nusc-mini-MEASURED-001",
+  "timestamp": "2026-05-29T05:27:04.788606+00:00",
+  "measured": true,
+  "simulated": false,
+  "commit_status": "measured",
+  "milestone": "M1-MEASURED",
+  "metrics": {
+    "AMOTA": 0.47097957163709053,
+    "AMOTP": 0.977381744574544,
+    "IDS": 33,
+    "FRAG": 22,
+    "MOTA": 0.46835407270594703,
+    "MOTP": 0.3369868577338664,
+    "RECALL": 0.5629180105135169
+  },
+  "bev": {
+    "kind": "bev-tracks",
+    "framesUrl": "/api/runs/centerpoint-ab3dmot-nusc-mini-MEASURED-001/bev-frames.json"
+  },
+  "notes": "MEASURED on real nuScenes v1.0-mini val (mini_val split: scene-0103 + scene-0916). CenterPoint pretrained ckpt (centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus) + AB3DMOT (Weng IROS 2020) with default per-class center-distance gates. All metrics are direct outputs of nuscenes-devkit TrackingEval (config: tracking_nips_2019). Compare to simulated counterpart `centerpoint-ab3dmot-nusc-mini-001` for delta analysis.",
+  "extras": {
+    "dataset": "nuScenes v1.0-mini val (mini_val: scene-0103 + scene-0916)",
+    "detector": {
+      "type": "CenterPoint",
+      "config": "centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus",
+      "score_thresh": 0.1
+    },
+    "tracker": {
+      "type": "AB3DMOT",
+      "association": "Hungarian over center-distance, per-class gates",
+      "min_hits": 3,
+      "max_age": 2
+    },
+    "per_class_metrics": {
+      "bicycle": {
+        "AMOTA": 0.075,
+        "AMOTP": 1.4946068057592012,
+        "RECALL": 0.14634146341463414
+      },
+      "bus": {
+        "AMOTA": 0.5033248081841432,
+        "AMOTP": 1.0650389966347438,
+        "RECALL": 0.7575757575757576
+      },
+      "car": {
+        "AMOTA": 0.6642195164098478,
+        "AMOTP": 0.7533008993487329,
+        "RECALL": 0.7084095063985375
+      },
+      "motorcycle": {
+        "AMOTA": 0.3372519837640472,
+        "AMOTP": 1.2381251167411595,
+        "RECALL": 0.42857142857142855
+      },
+      "pedestrian": {
+        "AMOTA": 0.5804139550477132,
+        "AMOTP": 0.7094677784662682,
+        "RECALL": 0.6102941176470589
+      },
+      "trailer": {
+        "AMOTA": null,
+        "AMOTP": null,
+        "RECALL": null
+      },
+      "truck": {
+        "AMOTA": 0.6656671664167916,
+        "AMOTP": 0.603750870497158,
+        "RECALL": 0.7263157894736842
+      }
+    },
+    "upstream_simulated_artifact": "centerpoint-ab3dmot-nusc-mini-001",
+    "reproducibility": {
+      "git_commit": null,
+      "hardware": {
+        "nvidia_smi": "NVIDIA GeForce RTX 3080 Laptop GPU, 576.80",
+        "torch_version": "2.1.0",
+        "cuda_runtime": "11.8",
+        "cudnn": "8700"
+      },
+      "weights_path": "/weights/centerpoint_02pillar_second_secfpn_circlenms_4x8_cyclic_20e_nus_20220811_031844-191a3822.pth",
+      "weights_sha256": "191a38226d2ce990f26cc3f78c454310cc562d81d29e86d8ca8fa39c0a44215d",
+      "reproduce_command": "cd algorithm/pose-tracking && make all"
+    },
+    "paper_refs": [
+      "Yin, Zhou, Krahenbuhl. Center-based 3D Object Detection and Tracking. CVPR 2021.",
+      "Weng, Wang, Held, Kitani. AB3DMOT: A Baseline for 3D Multi-Object Tracking. IROS 2020.",
+      "Caesar et al. nuScenes. CVPR 2020."
+    ]
+  }
+}

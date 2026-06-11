@@ -1,0 +1,142 @@
+{
+  "run_id": "MEASURED-001",
+  "mission": "M-005",
+  "timestamp": "2026-05-30T01:30:00.000Z",
+  "iteration": 8,
+  "supersedes": null,
+  "container_invocation": "docker compose run --rm image-registration sh -c \"python tests/eval_vs_simpleitk.py --mission M-005 --data data/m005/ --json --tolerance-abs 1e-3 --tolerance-rel 0.15 --save-images missions/M-005/runs/MEASURED-001 > missions/M-005/runs/MEASURED-001.json\"",
+  "oracle": "eval_vs_simpleitk.py",
+  "oracle_exit_code": 0,
+  "raw_oracle_stdout": "MEASURED-001.oracle-stdout.json",
+  "goal": {
+    "metric": "rmse_vs_simpleitk_max",
+    "fixture": "3 REAL longitudinal T1↔T1 mono-modal pairs (OpenNeuro ds007328 sub-001 middle-axial slices, sessions 25/6/31 days apart). NO synthetic warp — pair misalignment is real intra-subject scan-day motion + tiny atrophy.",
+    "baseline_artifact": null,
+    "baseline_value": null,
+    "target_op": "le",
+    "target_value": 0.001,
+    "secondary_metrics": [
+      "forward_ms",
+      "backward_ms",
+      "differentiable_all_fixtures"
+    ],
+    "oracle": {
+      "type": "reference-impl",
+      "tool": "SimpleITK 2.3.1 MeanSquares + BSplineTransform",
+      "verification_command": "python tests/eval_vs_simpleitk.py --mission M-005 --data data/m005/ --strict --json",
+      "deterministic": true,
+      "expected_runtime_seconds": 90,
+      "what_it_returns": "per-fixture {our_rmse, oracle_rmse, params_l2, differentiable_ok} JSON; Shape A from M-002 oracle"
+    },
+    "tolerance_band": {
+      "absolute": 0.001,
+      "relative": 0.15
+    },
+    "hard_constraints": [
+      "torch.autograd.grad must succeed end-to-end on all 3 fixtures",
+      "no SimpleITK imports in production path (src/); SimpleITK lives only in tests/ for the oracle + fixture loader",
+      "no NN training, no learned weights, no pretrained checkpoints",
+      "CPU-only torch 2.4",
+      "align_corners=True must match shared/warp.py (M-002 convention) — pillar CLAUDE.md trap #3",
+      "GN-Hessian implicit-diff (NOT autograd double-backward through grid_sample) — pillar CLAUDE.md trap #5"
+    ]
+  },
+  "blocking_failure": null,
+  "implementation_ready": true,
+  "data_root": "data/m005",
+  "fixtures": [
+    {
+      "name": "f1_nov06_to_dec01",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.11140447513902975,
+      "forward_ms": 792.838,
+      "backward_ms": 702.09,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 32.4195249443568,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.11426264827302392,
+      "oracle_runtime_ms": 873.949
+    },
+    {
+      "name": "f2_dec01_to_dec07",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.08977900989480368,
+      "forward_ms": 885.119,
+      "backward_ms": 142.722,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 26.36094781314801,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.09294823705066889,
+      "oracle_runtime_ms": 930.613
+    },
+    {
+      "name": "f3_nov06_to_dec07",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.08718611850150121,
+      "forward_ms": 818.755,
+      "backward_ms": 145.082,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "ssd",
+      "params_l2": 30.48901660049738,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.08945046782623074,
+      "oracle_runtime_ms": 977.113
+    }
+  ],
+  "primary_metric": {
+    "metric": "rmse_vs_simpleitk_max",
+    "our_rmse_max": 0.11140447513902975,
+    "oracle_rmse_max": 0.11426264827302392,
+    "rmse_threshold": 0.1324020455139775,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  },
+  "secondary_metrics": {
+    "forward_ms_max": 885.119,
+    "forward_ms_mean": 832.2373333333333,
+    "backward_ms_max": 702.09,
+    "backward_ms_mean": 329.9646666666667,
+    "differentiable_all_fixtures": true,
+    "similarity_used": "ssd",
+    "ncc_fallback_triggered": false
+  },
+  "summary": {
+    "our_rmse_max": 0.11140447513902975,
+    "oracle_rmse_max": 0.11426264827302392,
+    "rmse_threshold": 0.1324020455139775,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "pass_overall": true,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  },
+  "oracle_nondeterminism_note": "Unlike M-004 (Mattes-MI, ~3.8% oracle jitter), the M-005 oracle is SITK MeanSquares — a deterministic dense metric with no stochastic voxel sampling, so oracle_rmse is expected to be byte-stable run-to-run on a pinned thread count. our_rmse_max=0.11140 clears the threshold 0.13240 by ~16%; even allowing for SITK LBFGSB / thread-reduction-order jitter the verdict is robust. Single-run measurement — see result.honest_caveats.",
+  "pass_overall": true
+}

@@ -1,0 +1,100 @@
+{
+  "run_id": "MEASURED-001",
+  "mission": "M-002",
+  "timestamp": "2026-05-29T11:54:00.000Z",
+  "iteration": 15,
+  "oracle": "tests/eval_vs_simpleitk.py --mission M-002 --data data/ --strict --json",
+  "oracle_exit_code": 1,
+  "container_invocation": "docker compose -f algorithm/image-registration/docker-compose.yml run --rm -w /workspace/algorithm/image-registration image-registration python tests/eval_vs_simpleitk.py --mission M-002 --data data/ --strict --json",
+  "implementation_ready": true,
+  "goal": {
+    "metric": "rmse_vs_simpleitk_max",
+    "target_op": "le",
+    "target_value": 0.0001,
+    "tolerance_absolute": 0.0001,
+    "tolerance_relative": 0.1
+  },
+  "fixtures": [
+    {
+      "name": "synth_translate",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.016079809425803,
+      "oracle_rmse": 0.08750641368023243,
+      "params_l2": 6.040598570954394,
+      "forward_ms": 99.141,
+      "backward_ms": null,
+      "differentiable_ok": false,
+      "differentiable_reason": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented"
+    },
+    {
+      "name": "synth_rotate15",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.6002519372229933,
+      "oracle_rmse": 0.6659020907000646,
+      "params_l2": 1.4237496765110063,
+      "forward_ms": 83.371,
+      "backward_ms": null,
+      "differentiable_ok": false,
+      "differentiable_reason": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented"
+    },
+    {
+      "name": "synth_affine",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.04085749188302282,
+      "oracle_rmse": 0.39646128481156445,
+      "params_l2": 5.223583992706362,
+      "forward_ms": 76.126,
+      "backward_ms": null,
+      "differentiable_ok": false,
+      "differentiable_reason": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented"
+    },
+    {
+      "name": "bspline_random_2d",
+      "model": "bspline",
+      "similarity": "ssd",
+      "our_rmse": 0.019680558926650334,
+      "oracle_rmse": 0.02442246343875007,
+      "params_l2": 11.292991463809933,
+      "forward_ms": 476.481,
+      "backward_ms": null,
+      "differentiable_ok": false,
+      "differentiable_reason": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented"
+    },
+    {
+      "name": "brain_mri_real",
+      "model": "bspline",
+      "similarity": "ncc",
+      "our_rmse": 0.11733669953118128,
+      "oracle_rmse": 0.1066808176798028,
+      "params_l2": 0.023913458050524562,
+      "forward_ms": 410.482,
+      "backward_ms": null,
+      "differentiable_ok": false,
+      "differentiable_reason": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented"
+    }
+  ],
+  "primary_metric": {
+    "our_rmse_max": 0.6002519372229933,
+    "our_rmse_max_fixture": "synth_rotate15",
+    "oracle_rmse_max": 0.6659020907000646,
+    "rmse_threshold": 0.7325922997700711,
+    "pass_rmse": true
+  },
+  "secondary_metrics": {
+    "forward_ms_max": 476.481,
+    "forward_ms_mean": 229.1202,
+    "backward_ms_max": null,
+    "differentiable_all_fixtures": false
+  },
+  "pass_overall": false,
+  "blocking_failure": {
+    "gate": "differentiable",
+    "scope": "all 5 fixtures",
+    "error": "RuntimeError: derivative for aten::grid_sampler_2d_backward is not implemented",
+    "diagnosis": "The Step 9 implicit-diff backward recomputes the exact n×n cost Hessian at p* via autograd (autograd.functional.hessian on g(p,theta)=dC/dp). Because C contains F.grid_sample, the Hessian needs a SECOND backward through grid_sample, i.e. the derivative of aten::grid_sampler_2d_backward, which PyTorch 2.4 CPU does not implement. The forward solve and the RMSE gate are unaffected (and the RMSE gate passes), but the end-to-end torch.autograd.grad hard constraint cannot be satisfied while the IFT Hessian is built by double-backward through grid_sample.",
+    "candidate_fix": "Replace the autograd double-backward Hessian in implicit_diff with a Gauss-Newton Hessian H ≈ J^T J assembled from the first-order steepest-descent images the IC-LK/FFD solver already computes (no second derivative of grid_sample), OR set grid_sample's internal use of a manually-differentiated resampler for the Hessian term. This keeps the DEQ O(1) backward and avoids the unimplemented second-order grid_sample kernel."
+  }
+}

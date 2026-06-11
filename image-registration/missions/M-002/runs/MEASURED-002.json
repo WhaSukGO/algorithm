@@ -1,0 +1,102 @@
+{
+  "run_id": "MEASURED-002",
+  "mission": "M-002",
+  "timestamp": "2026-05-29T12:42:00.000Z",
+  "iteration": 19,
+  "oracle": "tests/eval_vs_simpleitk.py --mission M-002 --data data/ --strict --json",
+  "oracle_exit_code": 0,
+  "container_invocation": "docker compose -f algorithm/image-registration/docker-compose.yml run --rm -w /workspace/algorithm/image-registration image-registration python tests/eval_vs_simpleitk.py --mission M-002 --data data/ --strict --json",
+  "implementation_ready": true,
+  "supersedes": "MEASURED-001",
+  "delta_vs_measured_001": "Identical forward path (byte-identical our_rmse on all 5 fixtures, as predicted — the implicit-diff wrapper is a no-op in the oracle's forward RMSE runs). The Step-12 Gauss-Newton finite-difference IFT Hessian (forward-warp-only Jacobian, no double-backward through grid_sample) flips differentiable_ok false->true on ALL 5 fixtures; backward_ms is now populated (was null on every fixture at iter 15 because backward never completed).",
+  "goal": {
+    "metric": "rmse_vs_simpleitk_max",
+    "target_op": "le",
+    "target_value": 0.0001,
+    "tolerance_absolute": 0.0001,
+    "tolerance_relative": 0.1
+  },
+  "fixtures": [
+    {
+      "name": "synth_translate",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.016079809425803,
+      "oracle_rmse": 0.08750641368023243,
+      "params_l2": 6.040598570954394,
+      "forward_ms": 136.644,
+      "backward_ms": 689.23,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "differentiable_targets": ["moving_image", "params[matrix]"]
+    },
+    {
+      "name": "synth_rotate15",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.6002519372229933,
+      "oracle_rmse": 0.6659020907000646,
+      "params_l2": 1.4237496765110063,
+      "forward_ms": 62.479,
+      "backward_ms": 23.508,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "differentiable_targets": ["moving_image", "params[matrix]"]
+    },
+    {
+      "name": "synth_affine",
+      "model": "affine",
+      "similarity": "ssd",
+      "our_rmse": 0.04085749188302282,
+      "oracle_rmse": 0.39646128481156445,
+      "params_l2": 5.223583992706362,
+      "forward_ms": 118.651,
+      "backward_ms": 24.55,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "differentiable_targets": ["moving_image", "params[matrix]"]
+    },
+    {
+      "name": "bspline_random_2d",
+      "model": "bspline",
+      "similarity": "ssd",
+      "our_rmse": 0.019680558926650334,
+      "oracle_rmse": 0.02442246343875007,
+      "params_l2": 11.292991463809933,
+      "forward_ms": 594.157,
+      "backward_ms": 185.517,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "differentiable_targets": ["moving_image", "params[control_grid]"]
+    },
+    {
+      "name": "brain_mri_real",
+      "model": "bspline",
+      "similarity": "ncc",
+      "our_rmse": 0.11733669953118128,
+      "oracle_rmse": 0.1066808176798028,
+      "params_l2": 0.023913458050524562,
+      "forward_ms": 448.307,
+      "backward_ms": 156.516,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "differentiable_targets": ["moving_image", "params[control_grid]"]
+    }
+  ],
+  "primary_metric": {
+    "our_rmse_max": 0.6002519372229933,
+    "our_rmse_max_fixture": "synth_rotate15",
+    "oracle_rmse_max": 0.6659020907000646,
+    "rmse_threshold": 0.7325922997700711,
+    "pass_rmse": true
+  },
+  "secondary_metrics": {
+    "forward_ms_max": 594.157,
+    "forward_ms_mean": 272.0476,
+    "backward_ms_max": 689.23,
+    "backward_ms_mean": 215.8642,
+    "differentiable_all_fixtures": true
+  },
+  "pass_overall": true,
+  "blocking_failure": null
+}

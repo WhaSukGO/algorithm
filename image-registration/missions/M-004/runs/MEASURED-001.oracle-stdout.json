@@ -1,0 +1,118 @@
+{
+  "mission": "M-004",
+  "data_root": "data",
+  "implementation_ready": true,
+  "fixtures": [
+    {
+      "name": "f1_identity_bias",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24005868950554898,
+      "forward_ms": 161.723,
+      "backward_ms": 602.91,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 1.4140841032758527,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.3408501584693436,
+      "oracle_runtime_ms": 1056.478
+    },
+    {
+      "name": "f2_translate",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24980937656847269,
+      "forward_ms": 427.606,
+      "backward_ms": 255.196,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 6.0000080864059795,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.36769777114057006,
+      "oracle_runtime_ms": 1091.359
+    },
+    {
+      "name": "f3_rotate15",
+      "model": "affine",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.2490529791020129,
+      "forward_ms": 284.364,
+      "backward_ms": 319.246,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 1.4314280914046629,
+      "differentiable_targets": [
+        "moving_image",
+        "params[matrix]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.4525664004696129,
+      "oracle_runtime_ms": 1078.648
+    },
+    {
+      "name": "f4_bspline",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.24928749004124903,
+      "forward_ms": 2853.148,
+      "backward_ms": 1382.938,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 16.39319125115479,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.24868854650653022,
+      "oracle_runtime_ms": 986.421
+    },
+    {
+      "name": "f5_bias_bspline",
+      "model": "bspline",
+      "model_source": "fixture_default",
+      "ours_error": null,
+      "our_rmse": 0.239841031403959,
+      "forward_ms": 1793.741,
+      "backward_ms": 1339.798,
+      "differentiable_ok": true,
+      "differentiable_reason": "ok",
+      "similarity": "mind_ssc",
+      "params_l2": 13.639681079658214,
+      "differentiable_targets": [
+        "moving_image",
+        "params[control_grid]"
+      ],
+      "sitk_error": null,
+      "oracle_rmse": 0.23963725818563913,
+      "oracle_runtime_ms": 730.718
+    }
+  ],
+  "summary": {
+    "our_rmse_max": 0.24980937656847269,
+    "oracle_rmse_max": 0.4525664004696129,
+    "rmse_threshold": 0.5214513605400548,
+    "pass_rmse": true,
+    "pass_differentiable": true,
+    "implementation_missing": false,
+    "pass_overall": true,
+    "tolerance_absolute": 0.001,
+    "tolerance_relative": 0.15
+  }
+}
